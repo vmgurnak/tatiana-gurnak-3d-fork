@@ -49,7 +49,7 @@ const sendEmail = (text: string, data: ContactData) =>
       // Without a domain of her own, Resend's test sender delivers only to the
       // address the Resend account was opened with.
       from: process.env.CONTACT_FROM_EMAIL || "Portfolio site <onboarding@resend.dev>",
-      to: "vmgurnak@gmail.com",
+      to: [contacts.email],
       subject: `Заявка с сайта: ${data.name}`,
       text,
       ...(data.email ? { reply_to: data.email } : {}),
